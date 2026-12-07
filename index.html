@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>吕果 · 智能化项目经理 | 工程数字化交付</title>
+<style>
+:root{
+  --ink:#16233a; --sub:#4a5a74; --muted:#8493aa; --line:#e3e9f2;
+  --accent:#1f6feb; --accent2:#0e9f8a; --bg:#f5f7fb; --card:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.72;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{background:linear-gradient(135deg,#12233f 0%,#1b3f70 55%,#1f6feb 100%);color:#fff;padding:52px 0 44px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hd{display:flex;gap:28px;align-items:center;position:relative;z-index:1;flex-wrap:wrap}
+.avatar{width:120px;height:120px;border-radius:16px;object-fit:cover;border:3px solid rgba(255,255,255,.85);background:#fff;flex:none}
+.hd h1{font-size:40px;letter-spacing:2px;font-weight:800;line-height:1.2}
+.hd .role{font-size:17px;color:#cfe0ff;margin-top:8px;letter-spacing:.5px}
+.contact{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px;color:#dbe7fb}
+.contact span{white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 14px;border-radius:20px;font-size:13px;color:#fff}
+
+/* sections */
+section{margin:30px 0}
+.sec-title{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-title h2{font-size:21px;font-weight:800;letter-spacing:1px}
+.sec-title .bar{width:5px;height:22px;border-radius:3px;background:linear-gradient(180deg,var(--accent2),var(--accent))}
+.sec-title .en{font-size:12px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-left:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;box-shadow:0 4px 18px rgba(22,35,58,.04)}
+
+/* highlights */
+.hl{border-left:4px solid var(--accent);border-radius:0 10px 10px 0}
+.hl + .hl{margin-top:14px}
+.hl h3{font-size:16px;color:var(--accent);margin-bottom:6px}
+.hl p{font-size:14.5px;color:var(--sub);text-align:justify}
+.hl:nth-of-type(2){border-color:var(--accent2)}
+.hl:nth-of-type(2) h3{color:var(--accent2)}
+.hl:nth-of-type(3){border-color:#e08a2e}
+.hl:nth-of-type(3) h3{color:#c8761a}
+
+/* timeline */
+.item{position:relative;padding:0 0 22px 22px;border-left:2px solid var(--line)}
+.item:last-child{padding-bottom:0;border-left-color:transparent}
+.item::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #e8f1ff}
+.item .date{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.3px}
+.item .org{font-size:16px;font-weight:800;margin:2px 0}
+.item .pos{font-size:14px;color:var(--accent2);font-weight:700;margin-bottom:6px}
+.item ul{list-style:none;font-size:14px;color:var(--sub)}
+.item li{position:relative;padding-left:16px;margin:5px 0;text-align:justify}
+.item li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.proj .date{font-size:12px;color:var(--muted);font-weight:700}
+.proj h3{font-size:16px;margin:3px 0 2px}
+.proj .sub{font-size:13px;color:var(--accent2);font-weight:700;margin-bottom:8px}
+.proj ul{list-style:none;font-size:13.5px;color:var(--sub)}
+.proj li{padding-left:14px;position:relative;margin:4px 0;text-align:justify}
+.proj li::before{content:"·";position:absolute;left:2px;color:var(--accent);font-weight:800}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:8px 14px;font-size:14px;color:var(--sub)}
+.kv b{color:var(--ink)}
+.edu{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.edu:last-child{border:0}
+.edu .d{color:var(--muted);white-space:nowrap}
+.edu .m{color:var(--accent2);font-size:13px}
+.pill{display:inline-block;background:#eef4ff;color:#2456a6;border:1px solid #d6e5ff;border-radius:18px;padding:4px 13px;font-size:13px;margin:4px 6px 0 0}
+.note{font-size:14px;color:var(--sub);text-align:justify}
+.note p{margin:7px 0}
+/* certificates */
+.ggroup{margin-bottom:18px}
+.ggroup:last-child{margin-bottom:0}
+.ggroup h4{font-size:14px;color:var(--accent);margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.ggroup h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cert{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px;cursor:zoom-in;transition:.2s;text-align:center}
+.cert:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px rgba(31,111,235,.12)}
+.cert img{width:100%;height:104px;object-fit:contain;background:#fff;border-radius:5px}
+.cert .cap{font-size:12px;color:var(--sub);margin-top:7px;line-height:1.4}
+.mask-note{font-size:12px;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+#lb{display:none;position:fixed;inset:0;background:rgba(9,16,30,.9);z-index:99;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#lb img{max-width:96vw;max-height:90vh;border-radius:8px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#lb .close{position:absolute;top:18px;right:26px;color:#fff;font-size:32px;cursor:pointer;line-height:1}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 0 34px}
+@media(max-width:720px){
+  .grid{grid-template-columns:1fr}
+  .hd h1{font-size:32px}
+  .avatar{width:96px;height:96px}
+  .sec-title .en{display:none}
+  .card{padding:18px}
+  .kv{grid-template-columns:1fr;gap:2px}
+}
+@media print{
+  body{background:#fff}
+  header{background:#1b3f70!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card,.proj{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <img class="avatar" src="assets/avatar.png" alt="吕果">
+    <div>
+      <h1>吕果</h1>
+      <div class="role">智能化项目经理｜工程数字化交付｜智能化系统集成</div>
+      <div class="contact">
+        <span>电话：15972139127</span>
+        <span>邮箱：1044253079@qq.com</span>
+        <span>男 · 36 岁 · 武汉</span>
+      </div>
+      <div class="tags">
+        <span class="tag">意向岗位：智能化项目经理 / 智慧园区交付 / 工程数字化</span>
+        <span class="tag">武汉 · 全职 · 12-16K（可议）</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <div class="sec-title"><span class="bar"></span><h2>优势亮点</h2><span class="en">Highlights</span></div>
+  <div class="card">
+    <div class="hl"><h3>工程管理</h3><p>13 年工程与智能化领域经验，8 年专注智能化系统交付。主导 240 余万㎡文旅综合体、140 万㎡保交楼复工项目智能化中后期管理，统筹中建一冶、水电八局、山河集团、新八建设、湖北远大五家智能化专业分包，与总包协调配合，按标段拆分界面与验收批次。精通计划排布、交叉协调、劳务调度、材料管控、系统联调、缺陷整改、分户／消防／安防验收到竣工移交及质保维保，擅长停工项目复工抢工，百万方多标段交付无重大纠纷。</p></div>
+    <div class="hl"><h3>智能化</h3><p>机电电气＋弱电系统集成＋5G/IoT 通讯复合储备，持机电二级建造师、弱电系统集成项目经理等现场管理资质。擅长存量小区智能化改造与长效运维，搭建标准化巡检与故障应急流程，借助 5G 优化智慧社区物联网设备调试，严控人工与耗材成本。</p></div>
+    <div class="hl"><h3>数字交付</h3><p>自主立项并交付工程项目管理、多端构建与 Code Agent 工作台、5G 网优工作台、题库解析引擎 4 款软件，深度定制 DeepSeek Harness 产出专属智能体。需求源于现场、验收自主制定，负责工作流编排、SDK 与工具链对接、AI 编码与 Demo 快速成型；将现场需求整理为可验收开发规格，派活、执行、核验、台账留痕可追溯，实现技术选型到交付闭环。</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-title"><span class="bar"></span><h2>工作经历</h2><span class="en">Experience</span></div>
+  <div class="card">
+    <div class="item">
+      <div class="date">2024.12 — 2026.02</div>
+      <div class="org">中兴精诚（央企）等移动集采服务商</div>
+      <div class="pos">中级 / 高级网络运维工程师 · 移动网络日常优化</div>
+      <ul>
+        <li>负责 KPI 指标采集通报、质差小区分析处理、高负荷小区容量评估与参数核查，输出周报月报；2024 年取得华为数通 HCIP，完成华为无线 RAN（4G LTE/5G NR）HCSP 换证。</li>
+        <li>北京移动（朝阳）高价值场景通信保障：鸟巢、国家会议中心等大型场馆测试，抗战胜利 80 周年阅兵等大型活动前拉网测试，配合华为完成新开站勘察选址与参数核查。</li>
+        <li>湖南移动（郴州）及下属地县工程优化：新站数据配置与单站验证、PCI 与邻区规划核查、切换与功率参数核查；经天馈调整与 CQI 参数优化，簇优化指标排名提升至前三。</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="date">2024.04 — 2024.11</div>
+      <div class="org">湖北希乐智控技术有限公司</div>
+      <div class="pos">智能化项目经理</div>
+      <ul>
+        <li>负责智能化分包中后期工作：多标段系统联调、收口整改、分户及分项验收、竣工资料移交；对接 5 家土建总包及甲方、监理，统筹进度、质量与成本，参与消防系统合并优化升级。</li>
+        <li>代表项目一｜鄂州恒大文化旅游城：规划 357 万㎡ / 实施 242 万㎡，政府保交楼项目，涵盖住宅、童世界乐园、城堡酒店、童话大街，5 家总包分标段施工，负责智能化中后期至竣工验收全流程。</li>
+        <li>代表项目二｜武汉汉南恒大时代新城：140 万㎡保交楼复工，停工后接手弱电智能化施工中后期，统筹分区复工与疑难整改，完成分户验收、安防专项验收与物业移交。</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="date">2020.11 — 2023.12</div>
+      <div class="org">深圳市金地楼宇工程有限公司</div>
+      <div class="pos">智能化改造与运维负责人</div>
+      <ul>
+        <li>统筹 3 个存量社区约 126 万㎡智能化升级与长期运维（自在城 K2 72 万㎡、K3 35 万㎡、积玉桥 19.47 万㎡，含商业 Mall），覆盖视频监控、对讲、道闸、广播、机房 UPS 与管线桥架。</li>
+        <li>负责日常巡检、故障响应与维保统筹，协调业主、物业与施工方处理高频问题；主导安防系统改造，改造后年故障率降低 20%。</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="date">2018.11 — 2020.11</div>
+      <div class="org">华侨城物业（武汉分公司）</div>
+      <div class="pos">弱电工程师</div>
+      <ul>
+        <li>负责总部写字楼、天屿一期、天樾一期弱电系统建设与运维；参与园区监控安防升级，独立负责梯控系统升级改造；对接公安联动云警、人脸门禁与智慧停车，安全事件发生率下降 30%；被选拔为专业验房师参与分户验收。</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="date">2017.02 — 2018.11</div>
+      <div class="org">工程绘图技术服务</div>
+      <div class="pos">工程图纸输出与设备售后</div>
+      <ul>
+        <li>为长江委、中航科工、铁四院、中建三局、709 所等单位提供工程蓝图机与大型扫描打印机售后服务，及脱敏建筑工程图纸代打；期间对 BIM 数字建造与楼宇智能化产生浓厚兴趣。</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="date">2013.05 — 2017.02</div>
+      <div class="org">武汉中百超市</div>
+      <div class="pos">电气工程师</div>
+      <ul>
+        <li>负责 100 余家门店电气运维，故障响应 30 分钟内；完成 60 余家新装修门店电气验收。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-title"><span class="bar"></span><h2>自研项目 · 数字交付</h2><span class="en">Projects</span></div>
+  <div class="grid">
+    <div class="proj">
+      <div class="date">2026.10 — 2026.11</div>
+      <h3>多端构建流水线与通用型 Code Agent 应用开发</h3>
+      <div class="sub">兼 AIGC 创作工作台（MBL）· 自研编排器 + 官方工具链</div>
+      <ul>
+        <li>输入一条需求，流水线生成 iOS/Android/鸿蒙/微信小程序/Windows 五端安装包，向第六端 Web（H5）扩展，签名上架走官方通道。</li>
+        <li>编写外壳工程生成器，把"必须先有原生工程才能构建"改为"按模板自动生成可编译工程"，五端全部实现自动出包。</li>
+        <li>派活、执行、核验、台账分段记录，执行与核验分开，产物新鲜度校验避免混入旧版本。</li>
+        <li>接入 19 家大模型厂商，含免 Key 通道与本地 Ollama 分流；加密安装包约 733.3MB，安装后约 1.85GB。</li>
+      </ul>
+    </div>
+    <div class="proj">
+      <div class="date">2026.08 — 2026.09</div>
+      <h3>工程项目智慧管理系统 SmartPM</h3>
+      <div class="sub">.NET 8 + SQLite 单文件桌面程序</div>
+      <ul>
+        <li>针对台账分散在 Excel、周报手工填写、收付款节点靠人记的问题，做成可直接使用的管理工具。</li>
+        <li>含项目台账、横道图进度、周报月报自动出稿、审批与合同台账、收付款提醒、多项目看板。</li>
+        <li>双轨模板引擎按项目模板生成周报与竣工资料；数据路径绑定动态盘符，换盘符不失效；配套自研授权注册机，单文件 73.3MB。</li>
+      </ul>
+    </div>
+    <div class="proj">
+      <div class="date">2026.07 — 至今</div>
+      <h3>深度定制开发工具（果宝智能体）</h3>
+      <div class="sub">Agent 模式体系与运行时调优</div>
+      <ul>
+        <li>基于 DeepSeek Harness 定制 12 套对话模式（标准、PTC、极简、创造、攻防红蓝队、网安专家等），自研 30 多个本地插件与 3000 余行配置补丁。</li>
+        <li>含 SQLite 资产库、bot 模式、技能中心品牌注入与应用打包。</li>
+        <li>Electron 环境下直接运行 CLI 读取 stderr，把模糊报错定位到具体插件；低耗模式实测节省 50% 以上 Token 用量。</li>
+      </ul>
+    </div>
+    <div class="proj">
+      <div class="date">2026.04 — 2026.06</div>
+      <h3>GBRan 工作台</h3>
+      <div class="sub">5G/LTE 网优工作台 · Electron 33 二次开发</div>
+      <ul>
+        <li>Electron 33 + TypeScript + electron-builder；整合华为、中兴、爱立信三厂网优数据，做 PCI 与邻区规划核查、图层可视化，配套官网与管理端。</li>
+        <li>asar 重打包 + 独立注入层做二次开发，原始版升级不覆盖自有功能；RSA-2048 离线校验与注册机，无服务器也能控权限与到期；安装包 212.7MB。</li>
+      </ul>
+    </div>
+    <div class="proj">
+      <div class="date">2026.02 — 2026.03</div>
+      <h3>通用考试刷题系统（题库解析引擎）</h3>
+      <div class="sub">文档解析引擎</div>
+      <ul>
+        <li>针对 docx 只解析出 1 题而实际 7 题的问题，重构五层文档解析管线，覆盖 20 余种文档格式变体。</li>
+        <li>将 Python 三件套迁移为 C# + WebView2 桌面应用；自用于一建、注安、华为数通与无线认证备考，单机版 2.4MB 解压即用。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-title"><span class="bar"></span><h2>教育背景</h2><span class="en">Education</span></div>
+  <div class="card">
+    <div class="edu"><span><b>华中科技大学</b> · 机械设计制造及其自动化 · 本科（在职）</span><span class="d">2019.03 — 2021.07</span></div>
+    <div class="edu"><span><b>湖北工程职业学院</b> · 机电一体化 · 大专（统招）</span><span class="d">2009.09 — 2012.07</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-title"><span class="bar"></span><h2>证书资质</h2><span class="en">Certificates</span></div>
+  <div class="card">
+    <div class="kv">
+      <b>执业资格</b><span>二级建造师（机电工程）｜弱电系统集成项目经理（高级）</span>
+      <b>技术认证</b><span>华为 HCIP（数通）｜华为 HCSP（无线 RAN，4G LTE / 5G NR）｜中兴无线网络相关认证</span>
+      <b>其他</b><span>安全 B 证｜高级电工（三级）／电工操作证</span>
+    </div>
+    <div style="margin-top:10px">
+      <span class="pill">二级建造师 · 机电</span><span class="pill">弱电系统集成项目经理</span>
+      <span class="pill">华为 HCIP 数通</span><span class="pill">华为 HCSP 无线 RAN</span>
+      <span class="pill">安全 B 证</span><span class="pill">高级电工（三级）</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-title"><span class="bar"></span><h2>专业能力</h2><span class="en">Skills</span></div>
+  <div class="card">
+    <div class="kv">
+      <b>工程能力</b><span>智能化系统集成（综合布线、视频监控、楼宇自控、门禁一卡通、智慧停车、电子围栏、机房及网络）；深化设计、多标段联调、分户及分项验收、竣工资料编制；维保体系搭建与成本管控；AutoCAD 图纸深化。</span>
+      <b>AI 与工具链</b><span>AI 辅助开发流程设计、工作流与多平台流水线编排、SDK 与工具链对接、AI 编码与 Demo 快速成型、多厂商大模型接入与本地模型分流、Agent 模式设计与插件开发、NSIS 打包与脚本化运维。</span>
+      <b>编程语言</b><span>C#/.NET、Python、TypeScript、Java、SQL、HTML/JavaScript、CSS，具备代码阅读、修改、调试与开发验收能力。</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-title"><span class="bar"></span><h2>自我评价</h2><span class="en">About</span></div>
+  <div class="card note">
+    <p>1. 一直从事楼宇智能化，从深化设计到竣工验收各环节都参与过。项目上习惯先划分施工界面和验收批次，再按标段推进。鄂州恒大文旅城 240 万㎡、汉南恒大时代新城 140 万㎡ 两个项目的智能化中后期至竣工验收由我负责，前者多标段交叉施工，后者为停工后复工项目。</p>
+    <p>2. 软件方面从刷题小工具起步，陆续做了题库解析、项目管理、Agent 定制和多端构建流水线，共 4 款，都是针对自己工作中遇到的具体问题做的，目前均在实际使用。</p>
+    <p>3. 前些年长期在外地项目上，一年中在家的时间有限。今年 2 月辞去驻外工作回到武汉，希望有更多时间照顾家庭，也希望工作能在一个地方稳定下来。这些年一直没有中断学习，先后考取二级建造师、华为 HCIP、HCSP 等证书。</p>
+    <p>4. 武汉本地人，家在武汉，能接受短期出差和临时驻场。此前在深圳市金地楼宇工程有限公司任职 3 年、华侨城物业武汉分公司任职 2 年。希望在家乡找一份能长期稳定做下去的工作，把工程交付和数字化工具两方面的经验用在岗位上。</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-title"><span class="bar"></span><h2>核心业务领域</h2><span class="en">Focus</span></div>
+  <div class="card">
+    <div class="kv">
+      <b>施工与交付</b><span>智能化施工与交付：多标段联调、分户及分项验收、竣工资料移交，覆盖住宅、文旅综合体、商业项目。</span>
+      <b>改造与维保</b><span>智能化改造与维保：存量社区智能化升级、安防系统改造、维保体系搭建与成本管控。</span>
+      <b>数字化工具</b><span>工程数字化与 AI 工具链：项目管理、文档解析、Agent 定制、多端构建流水线、AIGC 创作工作台。</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-title"><span class="bar"></span><h2>证件资质</h2><span class="en">Certificates</span></div>
+  <div class="card">
+    <div class="ggroup">
+      <h4>执业与岗位资格</h4>
+      <div class="gal">
+        <div class="cert"><img src="certs/thumbs/cert-erjian.jpg" data-full="certs/cert-erjian.jpg" alt="二级建造师"><div class="cap">二级建造师 · 机电工程</div></div>
+        <div class="cert"><img src="certs/thumbs/cert-ruodian.jpg" data-full="certs/cert-ruodian.jpg" alt="弱电系统集成项目经理"><div class="cap">弱电系统集成项目经理（高级）</div></div>
+        <div class="cert"><img src="certs/thumbs/cert-zhuli.jpg" data-full="certs/cert-zhuli.jpg" alt="助理工程师"><div class="cap">助理工程师 · 机电</div></div>
+      </div>
+    </div>
+    <div class="ggroup">
+      <h4>华为技术认证</h4>
+      <div class="gal">
+        <div class="cert"><img src="certs/thumbs/cert-hcip.jpg" data-full="certs/cert-hcip.png" alt="华为 HCIP"><div class="cap">HCIP · Datacom</div></div>
+        <div class="cert"><img src="certs/thumbs/cert-hcsp.jpg" data-full="certs/cert-hcsp.png" alt="华为 HCSP"><div class="cap">HCSP · 5G RF</div></div>
+        <div class="cert"><img src="certs/thumbs/cert-wangan.jpg" data-full="certs/cert-wangan.png" alt="华为网安认证"><div class="cap">华为网络安全认证</div></div>
+        <div class="cert"><img src="certs/thumbs/cert-ehs.jpg" data-full="certs/cert-ehs.png" alt="华为 EHS"><div class="cap">中国区 EHS 技能考试</div></div>
+        <div class="cert"><img src="certs/thumbs/cert-ppcc.jpg" data-full="certs/cert-ppcc.png" alt="华为 PPCC"><div class="cap">PPCC · 维护服务认证</div></div>
+      </div>
+    </div>
+    <div class="ggroup">
+      <h4>技能与学历</h4>
+      <div class="gal">
+        <div class="cert"><img src="certs/thumbs/cert-diangongcaozuo.jpg" data-full="certs/cert-diangongcaozuo.png" alt="电工操作证"><div class="cap">特种作业操作证 · 低压电工</div></div>
+        <div class="cert"><img src="certs/thumbs/cert-diangong3-2012.jpg" data-full="certs/cert-diangong3-2012.jpg" alt="维修电工三级"><div class="cap">维修电工三级 · 职业技能</div></div>
+        <div class="cert"><img src="certs/thumbs/cert-computer1.jpg" data-full="certs/cert-computer1.jpg" alt="计算机一级B"><div class="cap">全国计算机等级考试 · 一级 B</div></div>
+        <div class="cert"><img src="certs/thumbs/cert-benke.jpg" data-full="certs/cert-benke.jpg" alt="本科毕业证"><div class="cap">华中科技大学 · 本科</div></div>
+        <div class="cert"><img src="certs/thumbs/cert-dazhuan.jpg" data-full="certs/cert-dazhuan.jpg" alt="大专毕业证"><div class="cap">湖北工程职业学院 · 大专</div></div>
+      </div>
+    </div>
+    <div class="mask-note">说明：证书图片中的身份证号、证书编号等个人信息已做马赛克处理；点击图片可查看大图。</div>
+  </div>
+</section>
+
+<footer>吕果 · 智能化项目经理 | 工程数字化交付 · 简历作品页</footer>
+</div>
+<div id="lb"><span class="close">&times;</span><img src="" alt="证书大图"></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), img=lb.querySelector('img');
+  document.querySelectorAll('.cert img').forEach(function(el){
+    el.addEventListener('click',function(){img.src=el.dataset.full||el.src;lb.style.display='flex';});
+  });
+  lb.addEventListener('click',function(){lb.style.display='none';img.src='';});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.style.display='none';img.src='';}});
+})();
+</script>
+</body>
+</html>
